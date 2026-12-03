@@ -60,3 +60,17 @@ export function undo(state: DeckState): DeckState {
 export function restart(state: DeckState): DeckState {
   return { index: 0, matchIds: state.matchIds, history: [] };
 }
+
+/** Kolik koní v tomhle průchodu stájí ještě čeká na rozhodnutí. */
+export function remainingCount(
+  state: DeckState,
+  horses: readonly Horse[],
+): number {
+  return Math.max(0, horses.length - state.index);
+}
+
+/** Id koně, se kterým právě vznikla nová shoda (poslední rozhodnutí), jinak `undefined`. */
+export function justMatchedId(state: DeckState): string | undefined {
+  const last = state.history.at(-1);
+  return last?.newMatch ? last.horseId : undefined;
+}

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Horse } from "../data/horses";
-import { currentHorse, decide, initialDeck, restart, undo } from "./deck";
+import {
+  currentHorse,
+  decide,
+  initialDeck,
+  justMatchedId,
+  remainingCount,
+  restart,
+  undo,
+} from "./deck";
 
 const horse = (id: string, likesYou: boolean): Horse => ({
   id,
@@ -57,5 +65,35 @@ describe("restart", () => {
     const again = decide(restart(end), stable, true);
     expect(again.matchIds).toEqual(["bara"]);
     expect(undo(again).matchIds).toEqual(["bara"]);
+  });
+});
+
+describe("remainingCount", () => {
+  it("odečítá rozhodnuté koně a na konci je nula", () => {
+    expect(remainingCount(initialDeck, stable)).toBe(2);
+    const one = decide(initialDeck, stable, false);
+    expect(remainingCount(one, stable)).toBe(1);
+    expect(remainingCount(decide(one, stable, false), stable)).toBe(0);
+  });
+});
+
+describe("justMatchedId", () => {
+  it("po ♥ koni, který tě chce, vrátí jeho id", () => {
+    expect(justMatchedId(decide(initialDeck, stable, true))).toBe("bara");
+  });
+
+  it("po ✕ nebo neopětovaném ♥ nic", () => {
+    expect(justMatchedId(decide(initialDeck, stable, false))).toBeUndefined();
+    const afterBara = decide(initialDeck, stable, false);
+    expect(justMatchedId(decide(afterBara, stable, true))).toBeUndefined();
+  });
+
+  it("opakovaná shoda po restartu okno znovu neotevře", () => {
+    const end = decide(decide(initialDeck, stable, true), stable, false);
+    expect(justMatchedId(decide(restart(end), stable, true))).toBeUndefined();
+  });
+
+  it("na začátku nic", () => {
+    expect(justMatchedId(initialDeck)).toBeUndefined();
   });
 });
