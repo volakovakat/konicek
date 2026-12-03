@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatAge, formatDistance } from "./format";
+import { formatAge, formatDistance, formatMatchCount } from "./format";
 
 describe("formatAge", () => {
   it.each([
@@ -29,5 +29,17 @@ describe("formatDistance", () => {
 
   it("tisíce oddělené nezlomitelnou mezerou", () => {
     expect(formatDistance(1840)).toBe("1 840 km");
+  });
+});
+
+describe("formatMatchCount", () => {
+  it.each([
+    [0, "0 shod"],
+    [1, "1 shoda"],
+    [3, "3 shody"],
+    [5, "5 shod"],
+    [22, "22 shod"],
+  ])("%i → %s", (count, expected) => {
+    expect(formatMatchCount(count)).toBe(expected);
   });
 });

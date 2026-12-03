@@ -24,3 +24,11 @@ export function ageUnit(age: number): string {
 export function formatAge(age: number): string {
   return `${ageFormat.format(age)} ${ageUnit(age)}`;
 }
+
+/** Počet shod se správným tvarem: 1 shoda, 3 shody, 5 shod. */
+export function formatMatchCount(count: number): string {
+  const word = { one: "shoda", few: "shody" }[
+    plural.select(count) as "one" | "few"
+  ];
+  return `${count} ${word ?? "shod"}`;
+}
