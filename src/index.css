@@ -36,6 +36,16 @@
 @custom-variant short (@media (max-height: 700px));
 
 @layer base {
+  html,
+  body {
+    /*
+     * Karta odlétající doprava by jinak roztáhla stránku do šířky: objevil by se
+     * vodorovný posuvník a na mobilu by stránka poskočila. Doleva přetečení
+     * posuvník nedělá, proto byl glitch jen na jednu stranu.
+     */
+    overflow-x: clip;
+  }
+
   html {
     background-color: var(--color-cream);
     color: var(--color-ink);
