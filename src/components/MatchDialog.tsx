@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Horse } from "../data/horses";
+import { assetUrl } from "../lib/assets";
 
 type MatchDialogProps = {
   horse: Horse;
@@ -47,7 +48,7 @@ export function MatchDialog({ horse, onClose }: MatchDialogProps) {
 
         <div aria-hidden="true" className="flex items-center">
           <img
-            src="/ty.svg"
+            src={assetUrl("/ty.svg")}
             alt=""
             width={600}
             height={800}
@@ -57,7 +58,7 @@ export function MatchDialog({ horse, onClose }: MatchDialogProps) {
             ♥
           </span>
           <img
-            src={horse.photo}
+            src={assetUrl(horse.photo)}
             alt=""
             className="border-rose-dark bg-hay-light size-24 rounded-full border-4 object-cover object-[50%_45%]"
           />

@@ -19,6 +19,7 @@ import {
 } from "./lib/deck";
 import { matchedHorses } from "./lib/matches";
 import { browserStorage, loadDeck, saveDeck } from "./lib/storage";
+import { assetUrl } from "./lib/assets";
 
 /** Klávesy nechceme chytat, když uživatelka píše nebo používá zkratky prohlížeče. */
 function isTyping(target: EventTarget | null): boolean {
@@ -137,7 +138,7 @@ export default function App() {
   const upcoming = horses[deck.index + 1];
   const afterUpcoming = horses[deck.index + 2];
   useEffect(() => {
-    if (afterUpcoming) new Image().src = afterUpcoming.photo;
+    if (afterUpcoming) new Image().src = assetUrl(afterUpcoming.photo);
   }, [afterUpcoming]);
 
   return (

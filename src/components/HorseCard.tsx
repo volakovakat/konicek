@@ -1,5 +1,6 @@
 import type { Horse } from "../data/horses";
 import { ageUnit, formatDistance } from "../lib/format";
+import { assetUrl } from "../lib/assets";
 
 type HorseCardProps = {
   horse: Horse;
@@ -13,7 +14,7 @@ export function HorseCard({ horse }: HorseCardProps) {
     >
       {/* Portréty mají hlavu zhruba mezi 25 a 85 % výšky, ořez míří na oči a čumák. */}
       <img
-        src={horse.photo}
+        src={assetUrl(horse.photo)}
         alt={horse.photoAlt}
         width={600}
         height={800}

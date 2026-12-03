@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Horse } from "../data/horses";
 import { formatMatchCount } from "../lib/format";
 import { freeSlots } from "../lib/matches";
+import { assetUrl } from "../lib/assets";
 
 type MatchesScreenProps = {
   matches: readonly Horse[];
@@ -62,7 +63,7 @@ export function MatchesScreen({ matches, onBack }: MatchesScreenProps) {
           {matches.map((horse) => (
             <li key={horse.id} className="flex flex-col items-center gap-2">
               <img
-                src={horse.photo}
+                src={assetUrl(horse.photo)}
                 alt=""
                 width={96}
                 height={96}
