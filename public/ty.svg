@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <!-- Ty: strakatý ryzák s lysinou ve tvaru srdce, mrká a v puse drží mrkev -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2cf"/><stop offset="1" stop-color="#ffd08f"/></linearGradient>
+    <clipPath id="head"><path d="M300,190 C384,190 432,244 430,330 C428,410 400,452 396,520 C392,606 360,684 300,684 C240,684 208,606 204,520 C200,452 172,410 170,330 C168,244 216,190 300,190 Z"/></clipPath>
+    <clipPath id="neck"><path d="M196,800 L216,600 Q300,548 384,600 L404,800 Z"/></clipPath>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="130" cy="140" r="64" fill="#fff" opacity=".45"/>
+  <circle cx="470" cy="110" r="8" fill="#fff" opacity=".5"/><circle cx="520" cy="230" r="12" fill="#fff" opacity=".42"/><circle cx="90" cy="330" r="7" fill="#fff" opacity=".45"/><circle cx="430" cy="60" r="5" fill="#fff" opacity=".55"/><circle cx="500" cy="380" r="6" fill="#fff" opacity=".4"/><circle cx="60" cy="470" r="9" fill="#fff" opacity=".38"/><circle cx="250" cy="60" r="6" fill="#fff" opacity=".5"/><circle cx="545" cy="160" r="4" fill="#fff" opacity=".5"/>
+  <path d="M0,630 C110,596 220,612 300,636 C390,606 490,590 600,624 L600,800 L0,800 Z" fill="#ffc276" opacity=".85"/>
+  <path d="M0,700 C150,664 260,690 340,700 C430,682 520,672 600,690 L600,800 L0,800 Z" fill="#fff" opacity=".22"/>
+
+  <!-- hříva, dvoubarevná jako srst -->
+  <path d="M372,300 C450,380 450,520 424,620 C410,680 440,740 428,800 L364,800 C374,700 350,640 362,560 C372,470 350,380 324,316 Z" fill="#8a3e1c"/>
+  <path d="M396,440 C414,520 404,590 388,650" stroke="#fff8ee" stroke-width="16" stroke-linecap="round" fill="none" opacity=".9"/>
+
+  <!-- krk se skvrnou -->
+  <path d="M196,800 L216,600 Q300,548 384,600 L404,800 Z" fill="#c8682f"/>
+  <g clip-path="url(#neck)"><path d="M180,660 C240,640 270,700 250,760 C236,800 200,810 180,800 Z" fill="#fff8ee"/></g>
+
+  <!-- uši -->
+  <path d="M226,262 Q190,150 236,104 Q276,168 272,246 Z" fill="#c8682f"/><path d="M236,238 Q214,168 238,136 Q258,176 258,232 Z" fill="#f5b5b8" opacity=".85"/>
+  <path d="M374,262 Q410,150 364,104 Q324,168 328,246 Z" fill="#fff8ee"/><path d="M364,238 Q386,168 362,136 Q342,176 342,232 Z" fill="#f5b5b8" opacity=".85"/>
+
+  <!-- hlava a strakaté skvrny -->
+  <path d="M300,190 C384,190 432,244 430,330 C428,410 400,452 396,520 C392,606 360,684 300,684 C240,684 208,606 204,520 C200,452 172,410 170,330 C168,244 216,190 300,190 Z" fill="#c8682f"/>
+  <g clip-path="url(#head)">
+    <path d="M340,180 C420,200 450,300 430,360 C410,420 380,440 360,410 C340,380 380,330 360,290 C340,250 320,220 340,180 Z" fill="#fff8ee"/>
+    <path d="M180,470 C200,440 240,450 238,490 C236,520 210,540 190,530 Z" fill="#fff8ee"/>
+    <!-- lysina ve tvaru srdce -->
+    <path d="M300,338 C268,312 252,296 252,276 C252,260 264,249 279,249 C290,249 297,256 300,264 C303,256 310,249 321,249 C336,249 348,260 348,276 C348,296 332,312 300,338 Z" fill="#fff8ee"/>
+    <path d="M300,336 Q296,420 304,520" stroke="#fff8ee" stroke-width="22" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- čumák -->
+  <g clip-path="url(#head)"><ellipse cx="300" cy="604" rx="112" ry="92" fill="#f6d7c4"/></g>
+  <ellipse cx="262" cy="612" rx="12" ry="19" fill="#2a2230" opacity=".7" transform="rotate(-14 262 612)"/>
+  <ellipse cx="338" cy="612" rx="12" ry="19" fill="#2a2230" opacity=".7" transform="rotate(14 338 612)"/>
+  <ellipse cx="212" cy="470" rx="26" ry="15" fill="#ff7f9b" opacity=".35"/>
+  <ellipse cx="388" cy="470" rx="26" ry="15" fill="#ff7f9b" opacity=".35"/>
+
+  <!-- mrkev v koutku pusy -->
+  <path d="M318,656 L414,596 L430,624 Z" fill="#e8692c"/>
+  <path d="M352,640 l-6,-10 M378,624 l-6,-10 M400,612 l-5,-9" stroke="#b9481a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M422,610 q8,-30 30,-40 M424,612 q22,-18 48,-14 M424,614 q26,0 44,18" stroke="#6fbf73" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M262,650 Q290,668 320,654" stroke="#2a2230" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+
+  <!-- levé oko otevřené -->
+  <ellipse cx="240" cy="388" rx="20" ry="25" fill="#2a2230"/>
+  <circle cx="246" cy="378" r="7" fill="#fff"/>
+  <circle cx="234" cy="398" r="3" fill="#fff" opacity=".8"/>
+  <path d="M224,370 l-14,-10 M220,380 l-16,-4" stroke="#2a2230" stroke-width="4" stroke-linecap="round"/>
+  <!-- pravé oko mrká -->
+  <path d="M338,392 Q360,372 382,392" stroke="#2a2230" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M380,386 l14,-8 M384,394 l16,-2" stroke="#2a2230" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- ofina, dvoubarevná -->
+  <path d="M236,214 Q256,156 298,166 Q300,226 284,250 Q256,262 236,214 Z" fill="#8a3e1c"/>
+  <path d="M298,166 Q340,146 368,206 Q352,250 322,242 Q300,226 298,166 Z" fill="#fff8ee"/>
+  <path d="M272,190 Q286,218 282,246" stroke="#6e2f14" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>
+  <path d="M326,182 Q336,210 326,236" stroke="#f1e2cc" stroke-width="7" stroke-linecap="round" fill="none"/>
+</svg>

@@ -46,9 +46,13 @@ export function MatchDialog({ horse, onClose }: MatchDialogProps) {
         </h2>
 
         <div aria-hidden="true" className="flex items-center">
-          <span className="border-carrot-dark bg-hay-light font-display text-carrot-dark grid size-24 place-items-center rounded-full border-4 text-2xl font-black">
-            TY
-          </span>
+          <img
+            src="/ty.svg"
+            alt=""
+            width={600}
+            height={800}
+            className="border-carrot-dark bg-hay-light size-24 rounded-full border-4 object-cover object-[50%_45%]"
+          />
           <span className="bg-rose-dark text-paper z-10 -mx-3 grid size-9 place-items-center rounded-full text-lg">
             ♥
           </span>
