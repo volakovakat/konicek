@@ -132,11 +132,13 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [choose, goBack, matchId, view, closeMatches]);
 
-  // Fotku dalšího koně načteme dopředu, ať po rozhodnutí neprobleskne prázdná karta.
+  // Další kůň čeká pod kartou, takže fotku přespříštího načteme dopředu:
+  // po rozhodnutí se dostane dospod a nesmí tam probliknout prázdný.
   const upcoming = horses[deck.index + 1];
+  const afterUpcoming = horses[deck.index + 2];
   useEffect(() => {
-    if (upcoming) new Image().src = upcoming.photo;
-  }, [upcoming]);
+    if (afterUpcoming) new Image().src = afterUpcoming.photo;
+  }, [afterUpcoming]);
 
   return (
     <main className="short:gap-3 short:pb-4 mx-auto flex h-dvh max-h-[60rem] w-full max-w-md flex-col gap-4 px-4 pt-4 pb-6">

@@ -1,5 +1,6 @@
 import {
   motion,
+  useIsPresent,
   useMotionValue,
   useReducedMotion,
   useTransform,
@@ -34,13 +35,10 @@ function variants(reduce: boolean): Variants {
     exit: (direction: number) =>
       reduce || direction === 0
         ? {
-            zIndex: 10,
             opacity: 0,
             transition: { duration: reduce ? 0.12 : 0.2 },
           }
         : {
-            // Odlétající karta musí jít přes novou, jinak by zmizela pod ní.
-            zIndex: 10,
             x: direction * 640,
             rotate: direction * 24,
             opacity: 0,
@@ -51,6 +49,9 @@ function variants(reduce: boolean): Variants {
 
 export function SwipeCard({ horse, onDecide }: SwipeCardProps) {
   const reduce = useReducedMotion() ?? false;
+  // Odcházející karta musí být nad novou hned od prvního snímku. Kdyby z-index
+  // nastavovala až animace odletu, nová karta by na snímek problikla navrch.
+  const leaving = !useIsPresent();
   const x = useMotionValue(0);
   const tilt = useTransform(x, [-240, 0, 240], [-16, 0, 16]);
   const likeOpacity = useTransform(x, [24, DISTANCE], [0, 1]);
@@ -59,7 +60,7 @@ export function SwipeCard({ horse, onDecide }: SwipeCardProps) {
   return (
     <motion.div
       className="absolute inset-0 flex cursor-grab touch-pan-y flex-col select-none active:cursor-grabbing"
-      style={{ x, rotate: reduce ? 0 : tilt }}
+      style={{ x, rotate: reduce ? 0 : tilt, zIndex: leaving ? 2 : 1 }}
       variants={variants(reduce)}
       initial="enter"
       animate="center"
