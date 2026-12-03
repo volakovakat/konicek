@@ -74,3 +74,10 @@ export function justMatchedId(state: DeckState): string | undefined {
   const last = state.history.at(-1);
   return last?.newMatch ? last.horseId : undefined;
 }
+
+/** Kam odešel naposledy rozhodnutý kůň (1 doprava ♥, -1 doleva ✕), aby se při vracení vrátil z té strany. */
+export function lastDirection(state: DeckState): 1 | -1 | undefined {
+  const last = state.history.at(-1);
+  if (!last) return undefined;
+  return last.liked ? 1 : -1;
+}

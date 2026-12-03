@@ -6,13 +6,14 @@ import { EmptyDeck } from "./components/EmptyDeck";
 import { HorseCard } from "./components/HorseCard";
 import { MatchDialog } from "./components/MatchDialog";
 import { MatchesScreen } from "./components/MatchesScreen";
-import { SwipeCard } from "./components/SwipeCard";
+import { SwipeCard, type CardMotion } from "./components/SwipeCard";
 import { horses } from "./data/horses";
 import { decisionAnnouncement, introduce } from "./lib/announce";
 import {
   currentHorse,
   decide,
   justMatchedId,
+  lastDirection,
   restart,
   undo,
   type DeckState,
@@ -38,8 +39,8 @@ export default function App() {
   const [announcement, setAnnouncement] = useState(() =>
     horse ? introduce(horse) : "Došli koně.",
   );
-  /** Kam odletí karta, která právě mizí: -1 doleva, 1 doprava, 0 jen zmizí (vracení, restart). */
-  const [exitDirection, setExitDirection] = useState(0);
+  /** Jak se mají karty pohnout při příští změně: odlet, návrat, nebo jen zmizení. */
+  const [cardMotion, setCardMotion] = useState<CardMotion>({ kind: "reset" });
   const [matchId, setMatchId] = useState<string>();
   const matchedHorse = horses.find((h) => h.id === matchId);
   const canUndo = deck.history.length > 0;
@@ -76,7 +77,7 @@ export default function App() {
         : next.matchIds.length > deck.matchIds.length
           ? "match"
           : "like";
-      setExitDirection(liked ? 1 : -1);
+      setCardMotion({ kind: "decide", direction: liked ? 1 : -1 });
       setDeck(next);
       setMatchId(justMatchedId(next));
       setAnnouncement(
@@ -90,13 +91,13 @@ export default function App() {
     if (!canUndo) return;
     const previous = undo(deck);
     const back = currentHorse(previous, horses);
-    setExitDirection(0);
+    setCardMotion({ kind: "undo", direction: lastDirection(deck) ?? 1 });
     setDeck(previous);
     if (back) setAnnouncement(`Zpátky na řadě: ${introduce(back)}`);
   }, [deck, canUndo]);
 
   const startOver = useCallback(() => {
-    setExitDirection(0);
+    setCardMotion({ kind: "reset" });
     setDeck(restart(deck));
     setAnnouncement(`Znovu od začátku. ${introduce(horses[0])}`);
   }, [deck]);
@@ -180,7 +181,7 @@ export default function App() {
               </div>
             )}
 
-            <AnimatePresence custom={exitDirection} initial={false}>
+            <AnimatePresence custom={cardMotion} initial={false}>
               {horse && (
                 <SwipeCard key={horse.id} horse={horse} onDecide={choose} />
               )}

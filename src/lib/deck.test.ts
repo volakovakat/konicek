@@ -5,6 +5,7 @@ import {
   decide,
   initialDeck,
   justMatchedId,
+  lastDirection,
   remainingCount,
   restart,
   undo,
@@ -95,5 +96,16 @@ describe("justMatchedId", () => {
 
   it("na začátku nic", () => {
     expect(justMatchedId(initialDeck)).toBeUndefined();
+  });
+});
+
+describe("lastDirection", () => {
+  it("po ♥ doprava, po ✕ doleva", () => {
+    expect(lastDirection(decide(initialDeck, stable, true))).toBe(1);
+    expect(lastDirection(decide(initialDeck, stable, false))).toBe(-1);
+  });
+
+  it("bez historie nic", () => {
+    expect(lastDirection(initialDeck)).toBeUndefined();
   });
 });
