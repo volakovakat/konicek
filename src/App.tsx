@@ -1,18 +1,22 @@
+import { AnimatePresence } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { MatchesBadge } from "./components/MatchesBadge";
 import { DecisionButtons } from "./components/DecisionButtons";
 import { EmptyDeck } from "./components/EmptyDeck";
 import { HorseCard } from "./components/HorseCard";
+import { MatchDialog } from "./components/MatchDialog";
+import { SwipeCard } from "./components/SwipeCard";
 import { horses } from "./data/horses";
 import { decisionAnnouncement, introduce } from "./lib/announce";
 import {
   currentHorse,
   decide,
-  initialDeck,
+  justMatchedId,
   restart,
   undo,
   type DeckState,
 } from "./lib/deck";
+import { browserStorage, loadDeck, saveDeck } from "./lib/storage";
 
 /** Klávesy nechceme chytat, když uživatelka píše nebo používá zkratky prohlížeče. */
 function isTyping(target: EventTarget | null): boolean {
@@ -24,11 +28,20 @@ function isTyping(target: EventTarget | null): boolean {
 }
 
 export default function App() {
-  // Zatím bez tahání a bez ukládání do localStorage.
-  const [deck, setDeck] = useState<DeckState>(initialDeck);
-  const [announcement, setAnnouncement] = useState(() => introduce(horses[0]));
+  const [deck, setDeck] = useState<DeckState>(() =>
+    loadDeck(browserStorage(), horses),
+  );
   const horse = currentHorse(deck, horses);
+  const [announcement, setAnnouncement] = useState(() =>
+    horse ? introduce(horse) : "Došli koně.",
+  );
+  /** Kam odletí karta, která právě mizí: -1 doleva, 1 doprava, 0 jen zmizí (vracení, restart). */
+  const [exitDirection, setExitDirection] = useState(0);
+  const [matchId, setMatchId] = useState<string>();
+  const matchedHorse = horses.find((h) => h.id === matchId);
   const canUndo = deck.history.length > 0;
+
+  useEffect(() => saveDeck(browserStorage(), deck), [deck]);
 
   const choose = useCallback(
     (liked: boolean) => {
@@ -39,7 +52,9 @@ export default function App() {
         : next.matchIds.length > deck.matchIds.length
           ? "match"
           : "like";
+      setExitDirection(liked ? 1 : -1);
       setDeck(next);
+      setMatchId(justMatchedId(next));
       setAnnouncement(
         decisionAnnouncement(horse, outcome, currentHorse(next, horses)),
       );
@@ -51,11 +66,13 @@ export default function App() {
     if (!canUndo) return;
     const previous = undo(deck);
     const back = currentHorse(previous, horses);
+    setExitDirection(0);
     setDeck(previous);
     if (back) setAnnouncement(`Zpátky na řadě: ${introduce(back)}`);
   }, [deck, canUndo]);
 
   const startOver = useCallback(() => {
+    setExitDirection(0);
     setDeck(restart(deck));
     setAnnouncement(`Znovu od začátku. ${introduce(horses[0])}`);
   }, [deck]);
@@ -63,6 +80,8 @@ export default function App() {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.repeat || e.defaultPrevented || isTyping(e.target)) return;
+      // Nad oknem shody se nerozhoduje; to si klávesy (Tab, Esc, Enter) řeší samo.
+      if (matchId) return;
 
       const undoCombo = e.key === "z" && (e.ctrlKey || e.metaKey) && !e.altKey;
       if (undoCombo || (e.key === "Backspace" && !e.ctrlKey && !e.metaKey)) {
@@ -80,7 +99,7 @@ export default function App() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [choose, goBack]);
+  }, [choose, goBack, matchId]);
 
   // Fotku dalšího koně načteme dopředu, ať po rozhodnutí neprobleskne prázdná karta.
   const upcoming = horses[deck.index + 1];
@@ -102,11 +121,26 @@ export default function App() {
         </div>
       </header>
 
-      {horse ? (
-        <HorseCard key={horse.id} horse={horse} />
-      ) : (
-        <EmptyDeck onRestart={startOver} onUndo={goBack} />
-      )}
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        {!horse && <EmptyDeck onRestart={startOver} onUndo={goBack} />}
+
+        {/* Další kůň čeká pod kartou, ať je při tahání vidět, kdo jde na řadu. */}
+        {upcoming && (
+          <div
+            aria-hidden="true"
+            inert
+            className="absolute inset-0 flex translate-y-2 scale-[0.96] flex-col opacity-90"
+          >
+            <HorseCard key={upcoming.id} horse={upcoming} />
+          </div>
+        )}
+
+        <AnimatePresence custom={exitDirection} initial={false}>
+          {horse && (
+            <SwipeCard key={horse.id} horse={horse} onDecide={choose} />
+          )}
+        </AnimatePresence>
+      </div>
 
       <p className="sr-only" aria-live="polite">
         {announcement}
@@ -119,6 +153,14 @@ export default function App() {
           onNope={() => choose(false)}
           onLike={() => choose(true)}
           onUndo={goBack}
+        />
+      )}
+
+      {matchedHorse && (
+        <MatchDialog
+          key={matchedHorse.id}
+          horse={matchedHorse}
+          onClose={() => setMatchId(undefined)}
         />
       )}
     </main>

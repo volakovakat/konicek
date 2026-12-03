@@ -18,6 +18,7 @@ export function HorseCard({ horse }: HorseCardProps) {
         width={600}
         height={800}
         decoding="async"
+        draggable={false}
         className="bg-hay-light min-h-40 w-full flex-1 object-cover object-[50%_55%]"
       />
 

@@ -38,7 +38,7 @@ export function EmptyDeck({ onRestart, onUndo }: EmptyDeckProps) {
         onClick={onRestart}
         className="rounded-pill bg-carrot-dark text-paper shadow-button active:shadow-button-pressed focus-visible:outline-carrot mt-2 px-6 py-3 text-base font-bold transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-4 active:translate-y-0.5 motion-reduce:transition-none"
       >
-        Projet stáj znovu
+        Začít znovu
       </button>
       <button
         type="button"
