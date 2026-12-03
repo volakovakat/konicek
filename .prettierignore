@@ -1,0 +1,5 @@
+podklady/
+dist/
+package-lock.json
+.claude/
+README.md
