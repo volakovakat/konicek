@@ -1,1 +1,60 @@
 @import "tailwindcss";
+
+/*
+ * Design tokeny Koníčku. Výchozí barvy a fonty Tailwindu jsou vypnuté,
+ * takže v komponentách jdou použít jen tyhle.
+ */
+@theme {
+  --color-*: initial;
+  --color-cream: #fff6e6;
+  --color-paper: #fffdf8;
+  --color-ink: #3a2417;
+  --color-ink-soft: #7a5a45;
+  --color-hay: #f4c75a;
+  --color-hay-light: #fcebc0;
+  --color-carrot: #e8692c;
+  --color-carrot-dark: #b9481a;
+  --color-rose: #ef6f8e;
+  --color-rose-dark: #c94467;
+  --color-rose-light: #ffdbe3;
+
+  --font-*: initial;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+
+  --radius-card: 2rem;
+  --radius-photo: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-card:
+    0 1px 0 rgb(58 36 23 / 0.06), 0 22px 44px -18px rgb(58 36 23 / 0.35);
+  --shadow-button: 0 10px 24px -10px rgb(58 36 23 / 0.45);
+  --shadow-button-pressed: 0 4px 10px -6px rgb(58 36 23 / 0.45);
+}
+
+/* Nízké displeje (iPhone SE a menší): karta musí šetřit výškou, ať zbyde na koně. */
+@custom-variant short (@media (max-height: 700px));
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    /* drobné „seno“ na pozadí */
+    background-image: radial-gradient(
+      var(--color-hay-light) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
+  }
+
+  .font-display {
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
+  }
+}
